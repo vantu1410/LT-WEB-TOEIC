@@ -1,0 +1,64 @@
+@using Abp.Authorization.Users
+@model TOEICReading4.Web.Models.Account.RegisterViewModel
+@{
+    ViewBag.Title = L("Register");
+}
+@section scripts
+{
+    <environment names="Development">
+        <script src="~/view-resources/Views/Account/Register.js" asp-append-version="true"></script>
+    </environment>
+
+    <environment names="Staging,Production">
+        <script src="~/view-resources/Views/Account/Register.min.js" asp-append-version="true"></script>
+    </environment>
+}
+
+<div class="account-form-head">
+    <h2>@L("Register")</h2>
+</div>
+
+<div class="auth-card">
+    <form id="RegisterForm" asp-action="Register" method="post" class="auth-form">
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i> @ViewBag.ErrorMessage
+            </div>
+        }
+
+        <input type="hidden" name="IsExternalLogin" value="@Model.IsExternalLogin.ToString()" />
+        <input type="hidden" name="ExternalLoginAuthSchema" value="@Model.ExternalLoginAuthSchema" />
+
+        <div class="auth-grid">
+            <div class="auth-field">
+                <label>@L("Name")</label>
+                <input type="text" name="Name" class="form-control" value="@Model.Name" required maxlength="@AbpUserBase.MaxNameLength">
+            </div>
+            <div class="auth-field">
+                <label>@L("Surname")</label>
+                <input type="text" name="Surname" class="form-control" value="@Model.Surname" required maxlength="@AbpUserBase.MaxSurnameLength">
+            </div>
+        </div>
+
+        <div class="auth-field">
+            <label>@L("EmailAddress")</label>
+            <input type="email" name="EmailAddress" class="form-control" value="@Model.EmailAddress" required maxlength="@AbpUserBase.MaxEmailAddressLength">
+        </div>
+
+        <div class="auth-field">
+            <label>@L("UserName")</label>
+            <input type="text" name="UserName" class="form-control" value="@Model.UserName" required maxlength="@AbpUserBase.MaxUserNameLength">
+        </div>
+
+        <div class="auth-field">
+            <label>@L("Password")</label>
+            <input type="password" name="Password" class="form-control" required maxlength="@AbpUserBase.MaxPlainPasswordLength">
+        </div>
+
+        <div class="auth-actions">
+            <a asp-action="Login" class="btn btn-secondary">@L("Back")</a>
+            <button type="submit" id="RegisterButton" class="btn btn-primary">@L("Register")</button>
+        </div>
+    </form>
+</div>

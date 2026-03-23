@@ -1,0 +1,63 @@
+@using TOEICReading4.Web.Startup
+@{
+    ViewBag.CurrentPageName = PageNames.GenerateExam;
+}
+<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+    <div class="container-xxl" id="kt_content_container">
+        <div class="card card-custom">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">@L("GenerateExam")</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <form id="generateExamForm">
+                    <div class="form-group mb-4">
+                        <label>@L("ExamTitle")</label>
+                        <input type="text" name="examTitle" class="form-control" required placeholder="Ví dụ: Random Practice Test 1" />
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>@L("Duration")</label>
+                        <input type="number" name="duration" class="form-control" required value="60" min="1" />
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>@L("Part5QuestionCount")</label>
+                        <input type="number" name="part5Count" class="form-control" required value="10" min="0" />
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>@L("Part6QuestionCount")</label>
+                        <input type="number" name="part6Count" class="form-control" required value="8" min="0" />
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>@L("Part7QuestionCount")</label>
+                        <input type="number" name="part7Count" class="form-control" required value="10" min="0" />
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3" id="btnGenerate">@L("Generate")</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#generateExamForm').on('submit', function (e) {
+                e.preventDefault();
+                var btn = $('#btnGenerate');
+                btn.prop('disabled', true).text('Processing...');
+
+                var data = $(this).serialize();
+
+                $.post('/Exam/GenerateFromBank', data, function (res) {
+                    if (res.success) {
+                        window.location.href = '/Exam/List';
+                    }
+                }).fail(function (xhr) {
+                    alert(xhr.responseText || 'Failed to generate exam');
+                    btn.prop('disabled', false).text('@L("Generate")');
+                });
+            });
+        });
+    </script>
+}
